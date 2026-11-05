@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TRY0 / Nodensxyzの開発ポートフォリオ。Python、Windowsツール、ローカルAI連携、Webアプリの制作と公開記録。">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#174e3f">
+  <title>TRY0 / Nodensxyz — 開発ポートフォリオ</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="#top" aria-label="TRY0 トップへ">TRY0<span class="handle"> / Nodensxyz</span></a>
+    <nav aria-label="メインナビゲーション">
+      <a href="#projects">制作物</a>
+      <a href="#approach">開発の取り組み</a>
+      <a href="#history">活動記録</a>
+      <a class="nav-github" href="https://github.com/Nodensxyz">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">開発ポートフォリオ <span class="draft-label">仮公開版</span></p>
+        <h1 id="hero-title">Pythonでつなぐ。<br>使えるツールに<br>仕立てる。</h1>
+        <p class="hero-lead">Windows向けの小さなツールから、<br class="desktop-break">ローカルAI連携、Webアプリまで。<br>日々の作業を支える仕組みを個人開発しています。</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">制作物を見る <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="https://github.com/Nodensxyz">GitHubプロフィール <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="architecture">
+        <figcaption><span>AI Illustration Maker</span><span class="figure-kind">処理の流れ</span></figcaption>
+        <div class="flow-input">日本語で画像の要望を入力</div>
+        <div class="connector" aria-hidden="true">↓</div>
+        <div class="flow-core"><span class="code-caption">Python / Flask</span><strong>会話と生成処理をつなぐ</strong></div>
+        <div class="flow-branches">
+          <div><span class="branch-line" aria-hidden="true"></span><p class="code-caption">LLM</p><strong>プロンプト構築</strong><p>Gemini / Groq / Ollama</p></div>
+          <div><span class="branch-line" aria-hidden="true"></span><p class="code-caption">ComfyUI</p><strong>ローカル画像生成</strong><p>生成・進捗・キャンセル</p></div>
+        </div>
+        <div class="flow-store"><span aria-hidden="true">↳</span> SQLiteに履歴とお気に入りを保存</div>
+        <p class="figure-note">公開ソースの構成を要約した図</p>
+      </figure>
+    </section>
+
+    <div class="intro-band">
+      <div class="wrap intro-inner"><p>アイデアを実装し、<br>外部サービスやデバイスにつなぐ。</p><p>このページでは、公開済みのソースコードをもとに、制作物と技術的な取り組みを紹介します。内容・作品の紹介は順次更新します。</p></div>
+    </div>
+
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <div class="section-head"><div><p class="section-index">01 / Projects</p><h2 id="projects-title">制作物</h2></div><p>目的と、実装した仕組みから紹介します。</p></div>
+      <article class="featured-project">
+        <div class="project-heading"><p class="project-kind">ローカルAI連携</p><h3>AI Illustration Maker</h3><p class="project-summary">会話から、画像生成までをひとつにつなぐ</p><p>日本語の要望を画像生成プロンプトに変換し、ComfyUIに送信するFlaskアプリ。生成履歴や参照画像を使った生成を、ひとつの画面にまとめています。</p><a class="project-link" href="https://github.com/Nodensxyz/ai-illustration-maker">公開コード・セットアップを見る <span aria-hidden="true">↗</span></a></div>
+        <div class="project-notes"><p class="small-heading">実装のポイント</p><ul><li>複数のLLMを優先順に試すフォールバック</li><li>ComfyUIへの送信、進捗確認、生成キャンセル</li><li>SQLiteによる履歴・お気に入りの永続化</li></ul><p class="tech">Python / Flask / SQLite / ComfyUI</p><p class="source-note">ローカルでの技術検証用。モデル・API等の環境設定が必要です。</p></div>
+      </article>
+
+      <div class="project-list">
+        <article class="project-row">
+          <span class="project-number" aria-hidden="true">02</span>
+          <div class="project-title"><p class="project-kind">翻訳・字幕・動画編集</p><h3>Lyric Studio Engine</h3><p class="tech">Python / FFmpeg / Windows DPAPI</p></div>
+          <div class="project-body"><p>歌詞の翻訳、音声とのタイミング補正、字幕動画や編集ソフト向けプロジェクトの出力をつなぐWindowsアプリのエンジン。</p><details><summary>実装のポイント</summary><ul><li>翻訳応答の行数や未翻訳行を検証し、再翻訳</li><li>同期処理と編集ソフト別の出力処理を分離</li><li>Windows DPAPIによるAPIキーの暗号化保存</li></ul></details><a class="project-link" href="https://github.com/Nodensxyz/lyric-studio-engine">公開コード・設計を見る <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="project-row">
+          <span class="project-number" aria-hidden="true">03</span>
+          <div class="project-title"><p class="project-kind">Webアプリ</p><h3>AI Apps Directory</h3><p class="tech">Next.js / TypeScript / Supabase</p></div>
+          <div class="project-body"><p>小さなWebアプリやゲームを日英で紹介し、コメント、制作リクエスト、投票を受け付けるディレクトリサイト。</p><details><summary>実装のポイント</summary><ul><li>日英の表示切り替えとカテゴリ絞り込み</li><li>サンドボックス化したiframeでアプリを実行</li><li>SupabaseのRLSによる公開データの制御</li></ul></details><a class="project-link" href="https://github.com/Nodensxyz/ai-apps-directory">公開コード・構成を見る <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="project-row">
+          <span class="project-number" aria-hidden="true">04</span>
+          <div class="project-title"><p class="project-kind">Windows・デバイス連携</p><h3>Tuya LED Tray Controller</h3><p class="tech">Python / Win32 API / TinyTuya</p></div>
+          <div class="project-body"><p>Tuya対応LEDをWindowsの通知領域から操作する、ローカルLAN向けアプリ。複数デバイスの状態表示と電源操作に対応。</p><details><summary>実装のポイント</summary><ul><li>IPアドレス変更時の自動再探索と再接続</li><li>別スレッドでのネットワーク処理</li><li>Windows Mutexによる多重起動防止</li></ul></details><a class="project-link" href="https://github.com/Nodensxyz/tuya-led-controller">公開コード・実装を見る <span aria-hidden="true">↗</span></a></div>
+        </article>
+      </div>
+      <p class="more-projects">ほかの制作物：<a href="https://github.com/Nodensxyz/claude_town">Claude Town</a><span aria-hidden="true"> / </span><a href="https://github.com/Nodensxyz/ai-sns-lab">AI-SNS Lab</a></p>
+    </section>
+
+    <section class="approach-section" id="approach" aria-labelledby="approach-title">
+      <div class="wrap approach-grid"><div><p class="section-index">02 / Approach</p><h2 id="approach-title">つなぐところまで、<br>使うところまで。</h2><p class="approach-intro">公開コードから見られる、<br>開発の取り組みです。</p></div>
+        <dl class="approach-list"><div><dt>外部の仕組みを組み合わせる</dt><dd>LLM、ComfyUI、FFmpeg、Supabase、Windows API。既存のサービスや道具をつなぎ、目的に沿った処理にまとめています。</dd></div><div><dt>失敗する場面も処理する</dt><dd>LLMの切り替え、翻訳結果の検証、デバイスの再探索など、応答失敗や環境変化に対応する処理を実装しています。</dd></div><div><dt>公開する範囲を整える</dt><dd>設定例とセットアップ手順を用意し、APIキー、個人設定、実行時データを公開ソースから除外しています。</dd></div></dl>
+      </div>
+    </section>
+
+    <section class="section wrap history-section" id="history" aria-labelledby="history-title">
+      <div class="section-head"><div><p class="section-index">03 / Activity</p><h2 id="history-title">活動の記録</h2></div><p>公開リポジトリの作成日をもとにした記録です。<br>各作品の開発開始日を示すものではありません。</p></div>
+      <ol class="timeline">
+        <li><time datetime="2026-04">2026.04</time><div><h3>Pythonツール集のリポジトリを作成</h3><p>取引ボット、市場の異常検知、マクロ分析などのコードをまとめた「Programs」の記録。</p><a href="https://github.com/Nodensxyz/Programs">Programs <span aria-hidden="true">↗</span></a></div></li>
+        <li><time datetime="2026-06">2026.06</time><div><h3>デスクトップ・Webアプリのコードを記録</h3><p>Claude Codeの状態を可視化する「Claude Town」と、Flask製アニメ視聴管理ツールのリポジトリを作成。</p><a href="https://github.com/Nodensxyz/claude_town">Claude Town <span aria-hidden="true">↗</span></a></div></li>
+        <li><time datetime="2026-07">2026.07</time><div><h3>分野ごとのリポジトリを作成</h3><p>画像生成、字幕編集、Webアプリ、デバイス制御などを記録。現在の公開ソースには設定例や構成説明も掲載。</p><a href="https://github.com/Nodensxyz?tab=repositories">公開リポジトリ一覧 <span aria-hidden="true">↗</span></a></div></li>
+        <li><time datetime="2026-11-05">2026.11.05</time><div><h3>ポートフォリオを仮開設</h3><p>制作物と公開記録をひとつのページにまとめました。今後、実画面や開発時の判断、改善の記録を追加していきます。</p></div></li>
+      </ol>
+    </section>
+
+    <section class="links-section wrap" aria-labelledby="links-title"><div><p class="section-index">04 / Links</p><h2 id="links-title">コードから、もう少し詳しく。</h2><p>各作品の構成やセットアップ手順はGitHubで公開しています。</p></div><a class="button primary" href="https://github.com/Nodensxyz">GitHubを見る <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="wrap site-footer"><p>TRY0 / Nodensxyz</p><p>仮公開版 · 更新 2026.11.05</p><a href="https://github.com/Nodensxyz/Nodensxyz.github.io">このサイトのソース <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
