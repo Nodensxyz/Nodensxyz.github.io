@@ -95,7 +95,6 @@ figcaption { font-size: 12px; line-height: 1.8; margin-top: 12px; }
 .experience-grid article + article { padding-left: 48px; border-left: 1px solid #b9c8b1; }
 .experience-label { font-family: Consolas, var(--font); font-size: 12px; font-weight: 600; }
 .experience-grid h3 { font-size: 22px; margin-block: 12px; }
-.experience-grid article > p:last-of-type { font-size: 14px; }
 .experience-grid a { display: inline-block; margin-top: 16px; font-size: 13px; font-weight: 600; }
 .approach-section { display: grid; grid-template-columns: .8fr 1.3fr; gap: 64px; border-bottom: 1px solid var(--line); }
 .approach-heading h2 { font-size: 28px; }
@@ -149,7 +148,6 @@ figcaption { font-size: 12px; line-height: 1.8; margin-top: 12px; }
 .role-strip { padding-block: 16px; }
 .role-strip strong { font-size: 24px; }
 .experience-meta { font-size: 14px; margin-top: 20px; color: var(--accent); font-weight: 600; }
-.experience-grid article > p:last-of-type { font-size: 15px; }
 .timeline::before { content: ""; position: absolute; top: 28px; bottom: 24px; left: 160px; width: 1px; background: var(--line); }
 .timeline { position: relative; }
 .timeline li::before { content: ""; position: absolute; left: 156px; top: 28px; width: 8px; height: 8px; border: 1px solid var(--accent); border-radius: 50%; background: var(--paper); }

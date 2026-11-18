@@ -32,7 +32,7 @@
       <aside class="profile-summary" aria-label="プロフィール">
         <dl>
         <div><dt>所属</dt><dd>東京情報デザイン専門職大学 3年</dd></div>
-        <div><dt>開発経験</dt><dd>個人でのアプリ開発<br>大学課題の8人チームでリーダー・実装を担当<br>企業インターンでRAGシステムを開発</dd></div>
+        <div><dt>開発経験</dt><dd>AIを活用した個人でのアプリ設計・開発<br>大学課題の8人チームでリーダー・実装を担当<br>企業インターンでRAGシステムを開発</dd></div>
         </dl>
         <div class="profile-links"><a href="#experience">開発経験の詳細 <span aria-hidden="true">↗</span></a><a href="#history">経歴 <span aria-hidden="true">↗</span></a></div>
       </aside>
@@ -91,7 +91,8 @@
             <dl class="case-facts">
               <div><dt>制作の背景</dt><dd>動画制作で扱う歌詞の翻訳、タイミング調整、編集ソフトへの書き出しを、一つのアプリで進められるように制作しました。</dd></div>
               <div><dt>主な機能</dt><dd><ul><li>歌詞の取得・翻訳とタイミング配置</li><li>字幕付き動画の生成</li><li>YMM4・AviUtl系の編集用プロジェクト出力</li></ul></dd></div>
-              <div><dt>実装上の工夫</dt><dd>制作の工程ごとに画面を分け、翻訳・同期・出力を別の処理として実装しました。出力したプロジェクトは、編集ソフトで調整できます。</dd></div>
+              <div><dt>自分で決めた設計</dt><dd>歌詞の翻訳・同期・書き出しを順に進められる構成を考えました。AIに実現方法とツールの候補を出してもらい、採用する方法と処理の分け方を決めました。</dd></div>
+              <div><dt>AIに任せた実装</dt><dd>決めた内容を設計にまとめてAIに渡し、各工程の処理や画面のコード作成を依頼しました。</dd></div>
             </dl>
             <p class="tech">Python / FFmpeg / ローカルWeb UI</p>
             <a class="project-link" href="https://github.com/Nodensxyz/lyric-studio-engine">エンジンの公開コードを見る <span aria-hidden="true">↗</span></a>
@@ -118,7 +119,8 @@
             <dl class="case-facts">
               <div><dt>制作の背景</dt><dd>デスクトップに増えたファイルやショートカットを、用途ごとに見つけやすくするために制作しました。</dd></div>
               <div><dt>主な機能</dt><dd><ul><li>エリアの作成、分類ルール、手動の振り分け</li><li>アイコンの間隔・余白・エリアサイズの調整</li><li>レイアウトの保存、バックアップ、復元</li></ul></dd></div>
-              <div><dt>実装上の工夫</dt><dd>プレビューと実際の反映を分け、変更前の配置を保存。ファイルの実体を移さず、Windows標準のアイコンを整理する方式にしています。</dd></div>
+              <div><dt>自分で決めた仕様</dt><dd>類似アプリを参考に、アイコンの分類と配置をどう操作しやすくするか考え、改善する機能を決めました。デスクトップ上の配置をプレビューで確認してから反映でき、元の配置も保存できます。</dd></div>
+              <div><dt>AIに任せた実装</dt><dd>決めた仕様をもとに、Windows上のアイコン配置を変更する処理や、編集画面のコード作成をAIに依頼しました。</dd></div>
             </dl>
             <p class="tech">C# / WPF / Win32・Windows Shell</p>
             <p class="project-status">個人開発のWindowsアプリ</p>
@@ -192,14 +194,15 @@
               <figcaption>撮影用デモ版 / 日記・参加者は架空データ</figcaption>
             </figure>
             <a class="additional-view board-view" href="assets/paperloop-board.png" data-lightbox data-title="PaperLoop — 完成した日記の掲示板" data-caption="一周して完成した日記が本として並ぶ掲示板。架空のサンプルデータです。"><img src="assets/paperloop-board.png" width="1265" height="712" alt="完成した交換日記が並ぶ掲示板" loading="lazy"><span>完成した日記の掲示板<span class="view-action">拡大して見る ↗</span></span></a>
-            <div class="role-strip"><span><strong>8</strong>人チーム</span><span>リーダー / コード実装 / UI制作</span></div>
+            <div class="role-strip"><span><strong>8</strong>人チーム</span><span>リーダー / アプリ実装・UI制作 / 発表</span></div>
           </div>
           <div class="case-copy">
             <h4>グループで一冊の日記を書き継ぐWebアプリ</h4>
             <dl class="case-facts">
-              <div><dt>制作の背景</dt><dd>社内交流をテーマにした大学の課題で、グループで順番に書き継ぐ交換日記アプリを制作しました。</dd></div>
-              <div><dt>主な機能</dt><dd><ul><li>グループ編成と、順番に回す日記の進行</li><li>テキスト・手書き・画像による投稿</li><li>完成した本の閲覧、コメント、リアクション</li></ul></dd></div>
-              <div><dt>担当したこと</dt><dd>8人チームのリーダーとして話し合いを取りまとめ、プログラムと画面の実装を担当しました。</dd></div>
+              <div><dt>制作の背景</dt><dd>大学の課題で、ニンテンドー3DSの交換日記アプリに着想を得て、社内交流向けにグループで一冊の日記を書き継ぐWebアプリを制作しました。</dd></div>
+              <div><dt>参加しやすくする工夫</dt><dd>初めて使う人が迷わないように操作を整理し、短時間で読み書きできるように本文を140字に制限しました。画像を添えたり、Canvasで手書きの文字や絵を描き加えたりできます。</dd></div>
+              <div><dt>書き続けるきっかけ</dt><dd>一周した日記は一冊の本として掲示板に並びます。グループ外の人からも「いいね」を受け取れ、反応の多い本を見つけやすいように「いいね」順の表示を用意しました。</dd></div>
+              <div><dt>順番に書き継ぐ実装</dt><dd>複数人で同じ日記を扱う上で、誰が書く番かの管理に苦労しました。SQLite上のメンバーの順番と投稿済みの件数から、Flask側で現在の担当者を判定しました。その担当者の投稿を受け付け、最後の投稿で日記を「完成」に切り替えます。</dd></div>
             </dl>
             <p class="tech">Python / Flask / SQLite / Canvas / StPageFlip</p>
             <p class="project-status">大学課題として制作したプロトタイプ</p>
@@ -212,8 +215,26 @@
       <div class="wrap">
         <div class="section-head"><div><p class="section-index">02 / 開発経験</p><h2 id="experience-title">チーム開発とインターン</h2></div><p>大学の課題でのチーム制作と、<br>企業での開発経験です。</p></div>
         <div class="experience-grid">
-          <article><p class="experience-label">大学課題 / PaperLoop</p><p class="experience-meta">8人チーム・リーダー</p><h3>話し合いの進行から、コードとUIの実装まで</h3><p>リーダーとして意見をまとめ、企画をアプリの形にするため、コードとUIの制作を担当しました。</p><a href="#paperloop">制作物へ <span aria-hidden="true">↗</span></a></article>
-          <article><p class="experience-label">企業インターン / 株式会社フォーラムエイト</p><p class="experience-meta">大学3年次・1か月間</p><h3>RAGシステムの開発に参加</h3><p>大学3年次に参加。RAG（検索拡張生成）の開発を通じて、技術への理解と社会での働き方について学びを深めました。</p></article>
+          <article>
+            <p class="experience-label">大学課題 / PaperLoop</p>
+            <p class="experience-meta">8人チーム・リーダー</p>
+            <h3>チームのアイデアを仕様にまとめる</h3>
+            <dl class="case-facts">
+              <div><dt>チームの進め方</dt><dd>授業内の対面のグループワークでメンバーと意見を交換し、進捗を共有しました。実装できる範囲を踏まえてアイデアを組み合わせ、仕様にまとめました。</dd></div>
+              <div><dt>自分の担当</dt><dd>チームの意見の取りまとめ、アプリのコードと画面の実装、授業での成果発表を担当しました。</dd></div>
+            </dl>
+            <a href="#paperloop">制作物と実装の工夫を見る <span aria-hidden="true">↗</span></a>
+          </article>
+          <article>
+            <p class="experience-label">企業インターン / 株式会社フォーラムエイト</p>
+            <p class="experience-meta">大学3年次・1か月間</p>
+            <h3>社内文書を参照して答えるAIチャット</h3>
+            <dl class="case-facts">
+              <div><dt>課題と担当範囲</dt><dd>社内文書から必要な情報を探せるよう、AIチャットの設計から開発まで担当しました。社員に構成を相談し、コードや画面の変更を共有してレビューを受けました。</dd></div>
+              <div><dt>OCRの比較とPDFの前処理</dt><dd>PaddleOCR、Tesseract、YomiTokuなど約8種類のOCR候補を比較するツールを作り、本文と表での読み取りの違いを確認しました。本文はPDFからテキストを直接抽出し、表や図の文字はOCRで読み取って、両方の結果を照合しました。</dd></div>
+              <div><dt>Difyでの検索と回答</dt><dd>DifyでRAG（検索拡張生成）を構成し、質問に関連する文書の内容をLLMに渡しました。資料にない情報の付け足しを抑えるため、取得した情報に基づいて答えるよう指示を設定しました。</dd></div>
+            </dl>
+          </article>
         </div>
       </div>
     </section>
