@@ -4,6 +4,10 @@
 
 | ファイル | 由来・表示条件 |
 | --- | --- |
+| bike-sim-3d.png | 二輪協調制御体験シミュレーター（PyWebView＋HTML5 Canvas 3D）の1420×880実UI。実車ログ学習済み仮想ライダーAIと協調制御PPOのリアルタイム推論画面 |
+| bike-phase4-comparison.png | 同シミュレーターによる20ランダム路面急変シナリオの公平3条件比較グラフ（実車映像やGPS位置情報は含まない） |
+| bike-lookahead-sensitivity.png | 路面μ先読み距離（0〜35m）と転倒回避率・総介入量の感度分析グラフ |
+| bike-fft-vibration.png | BMW G310R実車IMUデータのFFT周波数スペクトルと2.5Hzローパスフィルタ前後の比較グラフ（緯度経度・走行場所は含まない） |
 | lyric-workspace.png | Lyric Studio v1.3.0の保存済み実UI画像。Demo Artist / Demo Songというデモ入力 |
 | lyric-settings.png | 同版の設定画面。保存先等は架空のデモ設定 |
 | organizer-editor.png | 実アプリのLayoutEditorWindowをオフスクリーン描画。架空の3エリア・15アイコン・1280×800の画面領域を使用。実デスクトップを操作して撮影したものではない |

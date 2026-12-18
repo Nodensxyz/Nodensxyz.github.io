@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TRY0 / Nodensxyzの開発ポートフォリオ。字幕制作ツール、デスクトップ整理、Linuxダッシュボード、Discord通知、チーム制作のPaperLoopを実画面とともに紹介。">
+  <meta name="description" content="TRY0 / Nodensxyzの開発ポートフォリオ。二輪協調制御シミュレーター、字幕制作ツール、デスクトップ整理、Linuxダッシュボード、Discord通知、チーム制作のPaperLoopを実画面とともに紹介。">
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#245b46">
   <title>TRY0 / Nodensxyz — 開発ポートフォリオ</title>
@@ -27,7 +27,7 @@
       <div class="hero-copy">
         <p class="eyebrow">TRY0 / Nodensxyz</p>
         <h1 id="hero-title"><span>アプリ開発の</span><span>ポートフォリオ</span></h1>
-        <p class="hero-lead">字幕制作、PCの整理、情報収集など、<br class="desktop-break">日常の作業に役立つツールを作っています。</p>
+        <p class="hero-lead">二輪の安全支援シミュレーションから、字幕制作・PC整理・情報収集まで、<br class="desktop-break">自分の課題に向き合ってツールや検証環境を作っています。</p>
       </div>
       <aside class="profile-summary" aria-label="プロフィール">
         <dl>
@@ -44,6 +44,11 @@
         <p>気になる作品を選ぶと、画面や機能の詳しい説明へ移動します。</p>
       </div>
       <nav class="work-catalog" aria-label="用途から制作物を選ぶ">
+        <a class="catalog-item" href="#bike-ai">
+          <img src="assets/bike-sim-3d.png" width="1420" height="880" alt="">
+          <div><span class="catalog-name">二輪協調制御シミュレーター</span><h3>落ち葉での転倒を最小限のAI介入で防ぐ</h3><p>BMW G310R実車ログ学習と3D体験アプリ</p></div>
+          <span class="catalog-arrow" aria-hidden="true">詳細 ↓</span>
+        </a>
         <a class="catalog-item" href="#lyric">
           <img src="assets/lyric-workspace.png" width="1440" height="900" alt="">
           <div><span class="catalog-name">Lyric Studio Engine</span><h3>歌詞の翻訳・字幕制作</h3><p>編集ソフト用データの書き出しまで</p></div>
@@ -72,8 +77,40 @@
       </nav>
       <p class="detail-intro">各作品の画面・機能・開発内容</p>
 
+      <article class="case case-feature" id="bike-ai" aria-labelledby="bike-ai-title">
+        <header class="case-heading"><span class="case-number">01</span><div><p class="project-kind">モビリティ検証・シミュレーション / 個人開発</p><h3 id="bike-ai-title">パーソナライズ二輪協調制御シミュレーター</h3></div><span class="case-platform">Windows</span></header>
+        <div class="case-grid">
+          <div class="case-visual">
+            <figure class="screenshot">
+              <a href="assets/bike-sim-3d.png" data-lightbox data-title="二輪協調制御シミュレーター — 3D体験画面" data-caption="BMW G310Rの実車データから学習した仮想ライダーAIと、強化学習（PPO）の協調制御モデルをリアルタイム推論する一人称3D体験アプリの実画面です。" aria-label="二輪協調制御シミュレーターの3D体験画面を拡大">
+                <img src="assets/bike-sim-3d.png" width="1420" height="880" alt="教習所シミュレーター風の一人称3Dライダー視点で、落ち葉ゾーンの先読み検知と縦横のAI介入、リアルタイム摩擦円を表示する画面" loading="lazy">
+                <span class="zoom-label">画面を拡大 ↗</span>
+              </a>
+              <figcaption>3D体験アプリ実画面 / 先読みAR検知・縦横AI介入・介入スライダー調整</figcaption>
+            </figure>
+            <div class="additional-views" aria-label="検証グラフを拡大して見る">
+              <a class="additional-view" href="assets/bike-phase4-comparison.png" data-lightbox data-title="公平3条件比較（20ランダム路面急変シナリオ）" data-caption="介入なし（転倒率100%）、一律ルールベース、提案する協調AI（転倒回避100%・総介入量53.2%削減・チャタリング解消）の比較グラフです。">3条件比較グラフ <span aria-hidden="true">↗</span></a>
+              <a class="additional-view" href="assets/bike-lookahead-sensitivity.png" data-lightbox data-title="先読み距離（0〜35m）の感度分析" data-caption="路面変化を何m手前で検知すれば転倒を防げるかを検証したグラフ。0m（滑ってから反応）では回避率30%、5m以上の先読みで100%回避となりました。">先読み感度分析 <span aria-hidden="true">↗</span></a>
+              <a class="additional-view" href="assets/bike-fft-vibration.png" data-lightbox data-title="実車IMUデータの振動ノイズ除去（FFT解析）" data-caption="BMW G310R（14分30秒・100.6Hz）の生データに含まれる単気筒エンジン振動（11.1Hzピーク・5Hz以上エネルギー85.6%）を2.5Hzローパスフィルタで除去した比較です。">実車振動FFT解析 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="mini-flow" aria-label="検証の流れ"><span>実車計測</span><i aria-hidden="true">→</i><span>振動除去・学習</span><i aria-hidden="true">→</i><span>協調AI・3D体験</span></div>
+          </div>
+          <div class="case-copy">
+            <h4>実車データから自分の乗り方を再現し、<br>落ち葉での転倒を最小限のAI介入で防ぐ</h4>
+            <dl class="case-facts">
+              <div><dt>制作の背景</dt><dd>普段バイク（BMW G310R）に乗る中で、「いつものように曲がれるカーブでも、落ち葉や砂利があると一発で転倒する」という危険を感じていました。公道では試せない路面急変をPC上に再現し、操る楽しさを邪魔しない安全支援の形を検証するために制作しました。</dd></div>
+              <div><dt>主な内容と検証結果</dt><dd><ul><li>スマホ（Sensor Logger）とアクションカメラで14分30秒の実車データを取得し、エンジン振動（11.1Hz付近）を除去して車速・加減速G・バンク角を抽出</li><li>実車データから自分の運転のクセを模倣学習（独立曲率入力・RMSE 1.96°）し、仮想コースの落ち葉ゾーンでスリップ転倒を再現</li><li>転倒回避と「介入量の最小化」を両立する強化学習モデルを構築し、一律のルール制御と比べて回避率100%を保ったまま総介入量を53.2%削減（乾燥路面の不要介入80.1%削減）</li><li>先読み距離を0〜35mで比較し、滑ってから反応（0m）では回避率30%に留まる一方、5m以上の先読みで100%回避できる境界を確認</li><li>教習所シミュレーター風の一人称3D画面で、手動操作・分身AI・介入レベル調整をリアルタイムに検証できる体験アプリを制作</li></ul></dd></div>
+              <div><dt>自分で決めた設計・改善</dt><dd>実車計測の段取りから全体の検証設計までを主導しました。初版では乾燥区間の介入をif文で強制ゼロにする不公平な条件や、制御の激しい振動（チャタリング）、2D俯瞰での操作しにくさが見つかったため、公平比較への見直し・滑らかな応答の導入・一人称3D視点への改善を判断して反映しました。</dd></div>
+              <div><dt>AIに任せた実装</dt><dd>決めた検証方針と改善要件をAIに伝え、信号処理・物理シミュレーション・PyTorch／強化学習モデル・3D体験画面のコード作成を依頼しました。グラフや動作は毎回自分の目で確認し、不自然な挙動を洗い出して修正を重ねました。</dd></div>
+            </dl>
+            <p class="tech">Python / SciPy / PyTorch / Stable-Baselines3 (PPO) / Gymnasium / PyWebView / HTML5 Canvas</p>
+            <p class="project-status">BMW G310R実車ログを用いた個人研究プロトタイプ（検証レポート・体験アプリ作成済み）</p>
+          </div>
+        </div>
+      </article>
+
       <article class="case case-feature" id="lyric" aria-labelledby="lyric-title">
-        <header class="case-heading"><span class="case-number">01</span><div><p class="project-kind">動画・字幕制作 / 個人開発</p><h3 id="lyric-title">Lyric Studio Engine</h3></div><span class="case-platform">Windows</span></header>
+        <header class="case-heading"><span class="case-number">02</span><div><p class="project-kind">動画・字幕制作 / 個人開発</p><h3 id="lyric-title">Lyric Studio Engine</h3></div><span class="case-platform">Windows</span></header>
         <div class="case-grid">
           <div class="case-visual">
             <figure class="screenshot">
@@ -102,7 +139,7 @@
 
       <div class="utility-pair">
       <article class="case" id="organizer" aria-labelledby="organizer-title">
-        <header class="case-heading"><span class="case-number">02</span><div><p class="project-kind">デスクトップ整理 / 個人開発</p><h3 id="organizer-title">Desktop Organizer</h3></div><span class="case-platform">Windows</span></header>
+        <header class="case-heading"><span class="case-number">03</span><div><p class="project-kind">デスクトップ整理 / 個人開発</p><h3 id="organizer-title">Desktop Organizer</h3></div><span class="case-platform">Windows</span></header>
         <div class="case-grid reverse">
           <div class="case-visual">
             <figure class="screenshot">
@@ -129,7 +166,7 @@
       </article>
 
       <article class="case" id="linux" aria-labelledby="linux-title">
-        <header class="case-heading"><span class="case-number">03</span><div><p class="project-kind">PC環境・情報表示 / 個人開発</p><h3 id="linux-title">Linux Dashboard</h3></div><span class="case-platform">Linux + Windows</span></header>
+        <header class="case-heading"><span class="case-number">04</span><div><p class="project-kind">PC環境・情報表示 / 個人開発</p><h3 id="linux-title">Linux Dashboard</h3></div><span class="case-platform">Linux + Windows</span></header>
         <div class="case-grid">
           <div class="case-visual">
             <figure class="screenshot dark-frame">
@@ -156,7 +193,7 @@
       </div>
 
       <article class="case" id="news" aria-labelledby="news-title">
-        <header class="case-heading"><span class="case-number">04</span><div><p class="project-kind">情報収集の自動化 / 個人開発</p><h3 id="news-title">Discord AIニュース通知</h3></div><span class="case-platform">Linux + Discord</span></header>
+        <header class="case-heading"><span class="case-number">05</span><div><p class="project-kind">情報収集の自動化 / 個人開発</p><h3 id="news-title">Discord AIニュース通知</h3></div><span class="case-platform">Linux + Discord</span></header>
         <div class="case-grid reverse">
           <div class="case-visual">
             <figure class="news-figure">
@@ -183,7 +220,7 @@
       </article>
 
       <article class="case team-case" id="paperloop" aria-labelledby="paperloop-title">
-        <header class="case-heading"><span class="case-number">05</span><div><p class="project-kind">社内交流を想定した大学課題 / チーム制作</p><h3 id="paperloop-title">PaperLoop</h3></div><span class="case-platform">Webアプリ</span></header>
+        <header class="case-heading"><span class="case-number">06</span><div><p class="project-kind">社内交流を想定した大学課題 / チーム制作</p><h3 id="paperloop-title">PaperLoop</h3></div><span class="case-platform">Webアプリ</span></header>
         <div class="case-grid">
           <div class="case-visual">
             <figure class="screenshot">
@@ -265,7 +302,7 @@
 
     <section class="links-section wrap" aria-labelledby="links-title"><div><p class="section-index">05 / 公開コード</p><h2 id="links-title">公開しているソースコード</h2><p>一部の制作物は、構成やセットアップ手順とともにGitHubで公開しています。</p></div><a class="button primary" href="https://github.com/Nodensxyz">GitHubを見る <span aria-hidden="true">↗</span></a></section>
   </main>
-  <footer class="site-footer wrap"><p>TRY0 / Nodensxyz</p><p>仮公開・内容は随時更新 · 2026.11.05</p><a href="https://github.com/Nodensxyz/Nodensxyz.github.io">このサイトのソース <span aria-hidden="true">↗</span></a></footer>
+  <footer class="site-footer wrap"><p>TRY0 / Nodensxyz</p><p>仮公開・内容は随時更新 · 2026.12.18</p><a href="https://github.com/Nodensxyz/Nodensxyz.github.io">このサイトのソース <span aria-hidden="true">↗</span></a></footer>
 
   <dialog class="image-dialog" id="image-dialog" aria-labelledby="image-title">
     <div class="image-dialog-header"><h2 id="image-title">制作物の画面</h2><button class="dialog-close" type="button" aria-label="拡大画面を閉じる">閉じる <span aria-hidden="true">×</span></button></div>
