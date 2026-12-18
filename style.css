@@ -64,6 +64,24 @@ figcaption { font-size: 12px; line-height: 1.8; margin-top: 12px; }
 .additional-view { display: inline-block; margin-top: 16px; font-size: 13px; font-weight: 600; }
 .additional-views { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 14px; }
 .additional-views .additional-view { margin-top: 0; }
+.bike-diagram { margin-top: 18px; padding: 14px 16px; background: var(--tint); border: 1px solid var(--line); border-radius: 6px; }
+.bike-diagram-title { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+.bike-diagram svg { display: block; width: 100%; height: auto; }
+.bike-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.bike-thumb { display: flex; flex-direction: column; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; text-decoration: none; transition: border-color .16s ease, background-color .16s ease; }
+.bike-thumb:hover { border-color: var(--accent); background: var(--tint); color: var(--ink); }
+.bike-thumb img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; padding: 4px; border: 1px solid #dfe5dc; border-radius: 3px; background: #ffffff; }
+.bike-thumb strong { display: block; font-size: 12px; line-height: 1.5; margin-top: 8px; color: var(--ink); }
+.bike-thumb span { display: block; font-size: 11px; line-height: 1.5; color: var(--accent); margin-top: 2px; font-weight: 600; }
+.bike-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 22px 0; }
+.bike-metric { padding: 10px 10px 9px; background: var(--tint); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 4px; }
+.bike-metric span { display: block; font-size: 11px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+.bike-metric strong { display: block; font-family: Consolas, var(--font); font-size: 18px; line-height: 1.35; color: var(--accent); margin-top: 2px; }
+.bike-metric small { display: block; font-size: 10.5px; line-height: 1.4; color: #3b4b41; margin-top: 2px; }
+@media (max-width: 760px) {
+  .bike-thumbs { grid-template-columns: 1fr; }
+  .bike-metrics { grid-template-columns: 1fr; gap: 8px; }
+}
 .mini-flow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 16px; margin-top: 24px; background: var(--tint); border-radius: 4px; font-size: 13px; font-weight: 600; }
 .mini-flow i { font-style: normal; color: var(--accent); }
 .case-facts > div + div { margin-top: 20px; }

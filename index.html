@@ -86,22 +86,96 @@
                 <img src="assets/bike-sim-3d.png" width="1420" height="880" alt="教習所シミュレーター風の一人称3Dライダー視点で、落ち葉ゾーンの先読み検知と縦横のAI介入、リアルタイム摩擦円を表示する画面" loading="lazy">
                 <span class="zoom-label">画面を拡大 ↗</span>
               </a>
-              <figcaption>3D体験アプリ実画面 / 先読みAR検知・縦横AI介入・介入スライダー調整</figcaption>
+              <figcaption>教習所風の3D体験アプリ実画面 / 落ち葉の先読み検知・AI介入の可視化・スライダー調整</figcaption>
             </figure>
-            <div class="additional-views" aria-label="検証グラフを拡大して見る">
-              <a class="additional-view" href="assets/bike-phase4-comparison.png" data-lightbox data-title="公平3条件比較（20ランダム路面急変シナリオ）" data-caption="介入なし（転倒率100%）、一律ルールベース、提案する協調AI（転倒回避100%・総介入量53.2%削減・チャタリング解消）の比較グラフです。">3条件比較グラフ <span aria-hidden="true">↗</span></a>
-              <a class="additional-view" href="assets/bike-lookahead-sensitivity.png" data-lightbox data-title="先読み距離（0〜35m）の感度分析" data-caption="路面変化を何m手前で検知すれば転倒を防げるかを検証したグラフ。0m（滑ってから反応）では回避率30%、5m以上の先読みで100%回避となりました。">先読み感度分析 <span aria-hidden="true">↗</span></a>
-              <a class="additional-view" href="assets/bike-fft-vibration.png" data-lightbox data-title="実車IMUデータの振動ノイズ除去（FFT解析）" data-caption="BMW G310R（14分30秒・100.6Hz）の生データに含まれる単気筒エンジン振動（11.1Hzピーク・5Hz以上エネルギー85.6%）を2.5Hzローパスフィルタで除去した比較です。">実車振動FFT解析 <span aria-hidden="true">↗</span></a>
+
+            <div class="bike-diagram" role="img" aria-label="1. 実車G310Rで走行データを計測し振動ノイズを除去、2. PC上に自分の運転のクセを再現して落ち葉での転倒を確認、3. AIが危ない瞬間だけ減速と姿勢補正で転倒を回避する仕組み図">
+              <p class="bike-diagram-title">全体の仕組み（3ステップ）</p>
+              <svg viewBox="0 0 640 124" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <marker id="bike-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#245b46"/>
+                  </marker>
+                </defs>
+                <!-- Step 1 -->
+                <rect x="2" y="6" width="188" height="112" rx="6" fill="#ffffff" stroke="#b7c1b2" stroke-width="1.5"/>
+                <rect x="2" y="6" width="188" height="24" rx="6" fill="#245b46"/>
+                <rect x="2" y="22" width="188" height="8" fill="#245b46"/>
+                <text x="96" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">1. 実車で走って計測</text>
+                <text x="96" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18271f">BMW G310R (14.5分)</text>
+                <text x="96" y="72" text-anchor="middle" font-size="10.5" fill="#3b4b41">スマホ＋カメラで記録</text>
+                <text x="96" y="90" text-anchor="middle" font-size="10.5" fill="#3b4b41">エンジンの細かい振動を除去</text>
+                <text x="96" y="108" text-anchor="middle" font-size="10" font-weight="700" fill="#245b46">速度・傾き・Gを抽出</text>
+
+                <line x1="194" y1="62" x2="218" y2="62" stroke="#245b46" stroke-width="2" marker-end="url(#bike-arr)"/>
+
+                <!-- Step 2 -->
+                <rect x="224" y="6" width="188" height="112" rx="6" fill="#ffffff" stroke="#b7c1b2" stroke-width="1.5"/>
+                <rect x="224" y="6" width="188" height="24" rx="6" fill="#245b46"/>
+                <rect x="224" y="22" width="188" height="8" fill="#245b46"/>
+                <text x="318" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">2. 自分のクセをPCに再現</text>
+                <text x="318" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18271f">仮想ライダー（分身AI）</text>
+                <text x="318" y="72" text-anchor="middle" font-size="10.5" fill="#3b4b41">乾燥路面：普段通り完走</text>
+                <text x="318" y="90" text-anchor="middle" font-size="10.5" fill="#b91c1c" font-weight="700">落ち葉ゾーン：スリップ転倒</text>
+                <text x="318" y="108" text-anchor="middle" font-size="10" fill="#3b4b41">公道で試せない危険を再現</text>
+
+                <line x1="416" y1="62" x2="440" y2="62" stroke="#245b46" stroke-width="2" marker-end="url(#bike-arr)"/>
+
+                <!-- Step 3 -->
+                <rect x="446" y="6" width="192" height="112" rx="6" fill="#ffffff" stroke="#245b46" stroke-width="2"/>
+                <rect x="446" y="6" width="192" height="24" rx="6" fill="#18271f"/>
+                <rect x="446" y="22" width="192" height="8" fill="#18271f"/>
+                <text x="542" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">3. AIが少しだけ助ける</text>
+                <text x="542" y="52" text-anchor="middle" font-size="11.5" font-weight="700" fill="#18271f">縦（減速）＋横（姿勢起こし）</text>
+                <text x="542" y="72" text-anchor="middle" font-size="10.5" fill="#3b4b41">危ない瞬間だけ滑らかに介入</text>
+                <text x="542" y="90" text-anchor="middle" font-size="10.5" font-weight="700" fill="#245b46">転倒回避100%・介入53%減</text>
+                <text x="542" y="108" text-anchor="middle" font-size="10" fill="#3b4b41">3D画面で手動操作＆体感</text>
+              </svg>
             </div>
-            <div class="mini-flow" aria-label="検証の流れ"><span>実車計測</span><i aria-hidden="true">→</i><span>振動除去・学習</span><i aria-hidden="true">→</i><span>協調AI・3D体験</span></div>
+
+            <div class="bike-thumbs" aria-label="検証グラフのサムネイル">
+              <a class="bike-thumb" href="assets/bike-phase4-comparison.png" data-lightbox data-title="公平3条件比較（20ランダム路面急変シナリオ）" data-caption="介入なし（転倒）、一律ルールベース、提案する協調AI（転倒回避100%・総介入量53.2%削減・チャタリング解消）の比較グラフです。">
+                <img src="assets/bike-phase4-comparison.png" width="2800" height="1840" alt="介入なし・一律ルール・協調AIの3条件を比較したグラフ" loading="lazy">
+                <strong>3条件の比較グラフ</strong>
+                <span>転倒回避100%・介入量53%減 ↗</span>
+              </a>
+              <a class="bike-thumb" href="assets/bike-lookahead-sensitivity.png" data-lightbox data-title="先読み距離（0〜35m）の感度分析" data-caption="路面変化を何m手前で検知すれば転倒を防げるかを検証したグラフ。0m（滑ってから反応）では回避率30%、5m以上の先読みで100%回避となりました。">
+                <img src="assets/bike-lookahead-sensitivity.png" width="2600" height="960" alt="先読み距離0mから35mまでの転倒回避率と介入量を示したグラフ" loading="lazy">
+                <strong>何m手前で検知すれば防げるか</strong>
+                <span>5m以上の先読みで回避100% ↗</span>
+              </a>
+            </div>
+            <div class="additional-views">
+              <a class="additional-view" href="assets/bike-fft-vibration.png" data-lightbox data-title="実車IMUデータの振動ノイズ除去（FFT解析）" data-caption="BMW G310R（14分30秒・100.6Hz）の生データに含まれる単気筒エンジン振動（11.1Hzピーク・5Hz以上エネルギー85.6%）を2.5Hzローパスフィルタで除去した比較です。">実車データの振動ノイズ除去グラフも見る <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
+
           <div class="case-copy">
             <h4>実車データから自分の乗り方を再現し、<br>落ち葉での転倒を最小限のAI介入で防ぐ</h4>
+
+            <div class="bike-metrics" aria-label="主な検証結果">
+              <div class="bike-metric">
+                <span>落ち葉での転倒回避</span>
+                <strong>0% → 100%</strong>
+                <small>ランダム20条件で検証</small>
+              </div>
+              <div class="bike-metric">
+                <span>AIの介入量（邪魔さ）</span>
+                <strong>53.2% 削減</strong>
+                <small>一律比 / 乾燥時80%減</small>
+              </div>
+              <div class="bike-metric">
+                <span>安全に必要な先読み</span>
+                <strong>5m 以上</strong>
+                <small>0m（滑ってから）は30%</small>
+              </div>
+            </div>
+
             <dl class="case-facts">
-              <div><dt>制作の背景</dt><dd>普段バイク（BMW G310R）に乗る中で、「いつものように曲がれるカーブでも、落ち葉や砂利があると一発で転倒する」という危険を感じていました。公道では試せない路面急変をPC上に再現し、操る楽しさを邪魔しない安全支援の形を検証するために制作しました。</dd></div>
-              <div><dt>主な内容と検証結果</dt><dd><ul><li>スマホ（Sensor Logger）とアクションカメラで14分30秒の実車データを取得し、エンジン振動（11.1Hz付近）を除去して車速・加減速G・バンク角を抽出</li><li>実車データから自分の運転のクセを模倣学習（独立曲率入力・RMSE 1.96°）し、仮想コースの落ち葉ゾーンでスリップ転倒を再現</li><li>転倒回避と「介入量の最小化」を両立する強化学習モデルを構築し、一律のルール制御と比べて回避率100%を保ったまま総介入量を53.2%削減（乾燥路面の不要介入80.1%削減）</li><li>先読み距離を0〜35mで比較し、滑ってから反応（0m）では回避率30%に留まる一方、5m以上の先読みで100%回避できる境界を確認</li><li>教習所シミュレーター風の一人称3D画面で、手動操作・分身AI・介入レベル調整をリアルタイムに検証できる体験アプリを制作</li></ul></dd></div>
-              <div><dt>自分で決めた設計・改善</dt><dd>実車計測の段取りから全体の検証設計までを主導しました。初版では乾燥区間の介入をif文で強制ゼロにする不公平な条件や、制御の激しい振動（チャタリング）、2D俯瞰での操作しにくさが見つかったため、公平比較への見直し・滑らかな応答の導入・一人称3D視点への改善を判断して反映しました。</dd></div>
-              <div><dt>AIに任せた実装</dt><dd>決めた検証方針と改善要件をAIに伝え、信号処理・物理シミュレーション・PyTorch／強化学習モデル・3D体験画面のコード作成を依頼しました。グラフや動作は毎回自分の目で確認し、不自然な挙動を洗い出して修正を重ねました。</dd></div>
+              <div><dt>制作の背景</dt><dd>普段バイク（BMW G310R）に乗る中で、「いつものように曲がれるカーブでも、落ち葉や砂があると一発で転倒する」という危険を感じていました。公道では試せない路面急変をPC上に再現し、操る楽しさを残したまま安全を守る仕組みを検証しました。</dd></div>
+              <div><dt>やったこと</dt><dd><ul><li><strong>実車計測と振動除去</strong>：スマホとカメラで14分半走り、エンジンの細かい振動を消して速度・傾き・加減速を抽出しました。</li><li><strong>分身AIと協調アシスト</strong>：普段通りの操作で落ち葉に突っ込むと転ぶ「自分の分身」をPC上に作り、危ない瞬間だけ減速と姿勢立て直しを最小限に行うAIを学習させました。</li><li><strong>3D体験アプリ化</strong>：教習所のシミュレーターのような一人称3D画面を作り、自分で操作しながらAIの強さをスライダーで変えて体感できるようにしました。</li></ul></dd></div>
+              <div><dt>自分で決めた設計・改善</dt><dd>実車計測から検証計画までを主導しました。途中で見つけた「乾燥区間の介入をif文で強制ゼロにする不公平な条件」「ブレーキのガタガタ振動」「真上視点での操作しにくさ」を一つずつ洗い出し、公平な比較・滑らかな制御・一人称3D視点へ改善しました。</dd></div>
+              <div><dt>AIに任せた実装</dt><dd>検証方針と改善点をAIに伝え、信号処理・物理計算・学習モデル・3D画面の実装を依頼しました。毎回グラフや実際の動きを目視確認し、不自然な挙動を直しながら仕上げています。</dd></div>
             </dl>
             <p class="tech">Python / SciPy / PyTorch / Stable-Baselines3 (PPO) / Gymnasium / PyWebView / HTML5 Canvas</p>
             <p class="project-status">BMW G310R実車ログを用いた個人研究プロトタイプ（検証レポート・体験アプリ作成済み）</p>
